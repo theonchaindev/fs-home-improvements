@@ -8,6 +8,7 @@ export interface Project {
   fullDescription: string;
   image: string;
   galleryImages: string[];
+  videos?: { src: string; caption: string }[];
   tags: string[];
   scope: string;
   duration: string;
@@ -335,6 +336,26 @@ export const projects: Project[] = [
     duration: "Half day",
     challenge: "Handling and glazing one large heavy sealed unit cleanly into an existing opening under the eaves.",
     result: "A bright, seamless view and a noticeably lighter room — the single pane makes the window almost disappear.",
+  },
+  {
+    id: 19,
+    slug: "anthracite-windows-integral-blinds",
+    title: "Anthracite Windows with Integral Blinds",
+    location: "",
+    category: "Windows",
+    shortDescription: "Anthracite grey uPVC windows with venetian blinds built inside the double glazing — blinds that never need dusting, cleaning or replacing.",
+    fullDescription: "A premium upgrade for this brick home: anthracite grey uPVC windows fitted with integral blinds — slimline venetian blinds sealed inside the double-glazed unit itself. Because the blind sits between the panes of glass, it can never gather dust, get bent or tangle; there are no hanging cords, making it completely child- and pet-safe; and the glass wipes clean like any other window. The blinds tilt and raise smoothly from a control on the frame, giving instant privacy and shade without curtains or fitted blinds cluttering the opening. We installed two windows in this style — a three-pane window to the front and a wide four-pane window with twin side openers — both in anthracite grey with matching external sills and trickle ventilation, finished cleanly into the existing brickwork.",
+    image: "/images/windows/anthracite-integral-blinds-1.jpeg",
+    galleryImages: ["/images/windows/anthracite-integral-blinds-2.jpeg"],
+    videos: [
+      { src: "/videos/projects/integral-blinds-exterior.mp4", caption: "Walk-round of the finished installation" },
+      { src: "/videos/projects/integral-blinds-inside.mp4", caption: "The integral blinds in action from inside" },
+    ],
+    tags: ["uPVC", "Anthracite Grey", "Integral Blinds", "Child Safe", "A-Rated"],
+    scope: "Two anthracite uPVC windows with integral venetian blinds",
+    duration: "1 day",
+    challenge: "Integral-blind units are heavier and deeper than standard sealed units, so each window needed careful handling and precise packing to sit square in the existing openings.",
+    result: "Built-in shade and privacy at the turn of a control — no dusting, no cords, no curtains needed. The anthracite frames have transformed the look of the house.",
   },
 ];
 

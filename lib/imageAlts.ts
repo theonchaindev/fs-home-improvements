@@ -42,6 +42,10 @@ const alts: Record<string, string> = {
     "White uPVC casement windows on a rendered house",
   "/images/windows/sage-green-install.jpg":
     "Sage green uPVC casement windows being installed",
+  "/images/windows/anthracite-integral-blinds-1.jpeg":
+    "Anthracite grey uPVC window with integral venetian blinds sealed between the glass panes, fitted in a red-brick wall",
+  "/images/windows/anthracite-integral-blinds-2.jpeg":
+    "Wide four-pane anthracite grey uPVC window with built-in blinds part-lowered, FS Home Improvements site board below",
   "/images/windows/anthracite-casement.jpg":
     "Anthracite grey uPVC casement window",
   "/images/bifold/anthracite-white-render.jpg":

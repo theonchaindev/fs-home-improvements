@@ -105,6 +105,27 @@ export default function ProjectDetailClient({ slug }: { slug: string }) {
                 ))}
               </div>
 
+              {/* Videos */}
+              {project.videos && project.videos.length > 0 && (
+                <div className="mb-8">
+                  <h3 className="text-lg font-black text-gray-900 mb-4">See It In Action</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {project.videos.map((v) => (
+                      <figure key={v.src}>
+                        <video
+                          src={v.src}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full max-h-[420px] object-contain rounded-xl bg-black"
+                        />
+                        <figcaption className="text-xs text-gray-500 mt-2">{v.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Gallery */}
               {project.galleryImages.length > 0 && (
                 <div>
