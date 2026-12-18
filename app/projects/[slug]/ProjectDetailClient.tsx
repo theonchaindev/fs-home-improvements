@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { Clock, ArrowRight, CheckCircle2, ChevronLeft, ArrowLeft } from "lucide-react";
 import { getProject, projects } from "@/lib/projects";
 import LeadForm from "@/components/LeadForm";
+import AutoVideo from "@/components/AutoVideo";
 import { altFor } from "@/lib/imageAlts";
 
 function useInView(threshold = 0.1) {
@@ -105,29 +106,27 @@ export default function ProjectDetailClient({ slug }: { slug: string }) {
                 ))}
               </div>
 
-              {/* Videos */}
-              {project.videos && project.videos.length > 0 && (
-                <div className="mb-8">
+              {/* Media — lead video, then remaining clips and photos as matching tiles */}
+              {project.videos && project.videos.length > 0 ? (
+                <div>
                   <h3 className="text-lg font-black text-gray-900 mb-4">See It In Action</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {project.videos.map((v) => (
-                      <figure key={v.src}>
-                        <video
-                          src={v.src}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          className="w-full max-h-[420px] object-contain rounded-xl bg-black"
-                        />
-                        <figcaption className="text-xs text-gray-500 mt-2">{v.caption}</figcaption>
-                      </figure>
-                    ))}
+                  <div className="space-y-3">
+                    <AutoVideo {...project.videos[0]} className="aspect-video" />
+                    {(project.videos.length > 1 || project.galleryImages.length > 0) && (
+                      <div className="grid grid-cols-2 gap-3">
+                        {project.videos.slice(1).map((v) => (
+                          <AutoVideo key={v.src} {...v} className="aspect-[3/4]" />
+                        ))}
+                        {project.galleryImages.map((img, i) => (
+                          <div key={img} className="relative aspect-[3/4] rounded-xl overflow-hidden bg-gray-100">
+                            <Image src={img} alt={altFor(img, `${project.title} photo ${i + 1}`)} fill className="object-cover hover:scale-105 transition-transform duration-500" sizes="(max-width: 1024px) 50vw, 33vw" />
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
-
-              {/* Gallery */}
-              {project.galleryImages.length > 0 && (
+              ) : project.galleryImages.length > 0 && (
                 <div>
                   <h3 className="text-lg font-black text-gray-900 mb-4">Project Photos</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

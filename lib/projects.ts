@@ -8,7 +8,7 @@ export interface Project {
   fullDescription: string;
   image: string;
   galleryImages: string[];
-  videos?: { src: string; caption: string }[];
+  videos?: { src: string; poster: string; caption: string }[];
   tags: string[];
   scope: string;
   duration: string;
@@ -348,8 +348,8 @@ export const projects: Project[] = [
     image: "/images/windows/anthracite-integral-blinds-1.jpeg",
     galleryImages: ["/images/windows/anthracite-integral-blinds-2.jpeg"],
     videos: [
-      { src: "/videos/projects/integral-blinds-exterior.mp4", caption: "Walk-round of the finished installation" },
-      { src: "/videos/projects/integral-blinds-inside.mp4", caption: "The integral blinds in action from inside" },
+      { src: "/videos/projects/integral-blinds-exterior.mp4", poster: "/videos/projects/integral-blinds-exterior.jpg", caption: "Walk-round of the finished installation" },
+      { src: "/videos/projects/integral-blinds-inside.mp4", poster: "/videos/projects/integral-blinds-inside.jpg", caption: "Blinds in action" },
     ],
     tags: ["uPVC", "Anthracite Grey", "Integral Blinds", "Child Safe", "A-Rated"],
     scope: "Two anthracite uPVC windows with integral venetian blinds",
